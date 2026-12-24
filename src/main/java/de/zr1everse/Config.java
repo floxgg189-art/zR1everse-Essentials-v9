@@ -18,6 +18,7 @@ public class Config {
     public int lootStyle = 0;
     public int design = 0;
     public boolean totemPopOn = true;
+    public java.util.Map<String, Integer> sounds = new java.util.HashMap<>();
     public boolean lowFire = false;
     public boolean hideFire = false;
     public int fireHeight = 50;

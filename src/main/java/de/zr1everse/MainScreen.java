@@ -55,19 +55,21 @@ public class MainScreen extends ZScreen {
 
         button(left + panelW - 40, top + 7, 16, 16, () -> "x", this::onClose);
 
-        int third = (inner - 12) / 3;
+        int quarter = (inner - 18) / 4;
         int y = top + panelH - 36;
-        button(left + 10, y, third, 18, () -> "Scale " + Config.get.menuScale + "%", () -> {
+        button(left + 10, y, quarter, 18, () -> "Scale " + Config.get.menuScale + "%", () -> {
             Config.get.menuScale = Config.get.menuScale >= 130 ? 80 : Config.get.menuScale + 10;
             rebuildWidgets();
         });
-        button(left + 16 + third, y, third, 18,
-                () -> "Mod enabled - " + (Config.get.enabled ? "ON" : "OFF"),
+        button(left + 16 + quarter, y, quarter, 18,
+                () -> "Mod: " + (Config.get.enabled ? "ON" : "OFF"),
                 () -> {
                     Config.get.enabled = !Config.get.enabled;
                     Glint.apply();
                 });
-        button(left + 22 + third * 2, y, third, 18,
+        button(left + 22 + quarter * 2, y, quarter, 18, () -> "Sounds",
+                () -> minecraft.setScreen(new SoundScreen()));
+        button(left + 28 + quarter * 3, y, quarter, 18,
                 () -> DESIGNS[design()],
                 () -> Config.get.design = (design() + 1) % DESIGNS.length);
     }
